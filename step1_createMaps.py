@@ -71,7 +71,10 @@ if __name__ == "__main__":
     sp = 12                                                                     # [px]
 
     # Open image as RGB (even if it is paletted) and convert it to a NumPy array ...
-    with PIL.Image.open("makeAlphabet.png") as iObj:
+    with PIL.Image.open(
+        "makeAlphabet.png",
+        mode = "r",
+    ) as iObj:
         charsImg = iObj.convert("RGB")
     charsArr = numpy.array(charsImg)
     del charsImg

@@ -55,11 +55,17 @@ if __name__ == "__main__":
             continue
 
         # Open image as RGB (even if it is paletted) ...
-        with PIL.Image.open(mNames[-1]) as iObj:
+        with PIL.Image.open(
+            mNames[-1],
+            mode = "r",
+        ) as iObj:
             im1 = iObj.convert("RGB")
 
         # Open image as RGB (even if it is paletted) ...
-        with PIL.Image.open(pName) as iObj:
+        with PIL.Image.open(
+            pName,
+            mode = "r",
+        ) as iObj:
             im2 = iObj.convert("RGB")
 
         # Calculate width (ensuring that it is even) ...
