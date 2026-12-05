@@ -113,7 +113,7 @@ if __name__ == "__main__":
         conc = numpy.fromfile(
             "studyBalticConcentration/conc.bin",
             dtype = numpy.int8,
-        ).reshape(1, lat.size, lon.size)                                        # [%]
+        ).reshape((1, lat.size, lon.size))                                      # [%]
 
     # Loop over NetCDF files ...
     for nName in sorted(glob.glob("Copernicus/SEAICE_BAL_SEAICE_L4_NRT_OBSERVATIONS_011_004/FMI-BAL-SEAICE_CONC-L4-NRT-OBS/????/??/ice_conc_baltic_????????????.nc")):
@@ -285,7 +285,7 @@ if __name__ == "__main__":
         areas = numpy.fromfile(
             "studyBalticConcentration/areas.bin",
             dtype = numpy.float32,
-        ).reshape(lat.size - 1, lon.size - 1)                                   # [km2]
+        ).reshape((lat.size - 1, lon.size - 1))                                 # [km2]
 
     print(f"The areas vary from {areas.min():.6f} km² to {areas.max():.6f} km².")
 

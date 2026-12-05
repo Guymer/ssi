@@ -114,7 +114,7 @@ if __name__ == "__main__":
     refLvl = numpy.fromfile(
         "studyBalticConcentration/conc.bin",
         dtype = numpy.int8,
-    ).reshape(refLat.size, refLon.size)                                         # [%]
+    ).reshape((refLat.size, refLon.size))                                       # [%]
 
     # **************************************************************************
 
